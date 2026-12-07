@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru" translate="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="google" content="notranslate">
+  <title>Spaghetti Watch</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#111827">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Spaghetti Watch">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🍝 Spaghetti Watch</h1>
+  <span id="modelState" class="chip">модель не загружена</span>
+</header>
+
+<main>
+  <!-- ===== Мониторинг ===== -->
+  <section id="tab-monitor">
+    <div class="stage">
+      <canvas id="view" width="640" height="360"></canvas>
+      <div id="placeholder">Нажми «Камера» или выбери видео для теста</div>
+    </div>
+    <video id="video" playsinline muted hidden></video>
+
+    <div id="status" class="status blue">Готово к запуску.</div>
+    <div id="info" class="info">Проверок: 0 · Тревог: 0 · Движение: —</div>
+
+    <div class="buttons">
+      <button id="btnCamera" class="primary">📷 Камера</button>
+      <label class="btn" for="fileVideo">🎞 Тест на видео</label>
+      <input id="fileVideo" type="file" accept="video/*" hidden>
+      <button id="btnStop" disabled>■ Стоп</button>
+    </div>
+
+    <h2>Когда найден брак</h2>
+    <table id="detTable">
+      <thead><tr><th>Время</th><th>Часы</th><th>Класс</th><th>Увер.</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p id="detEmpty" class="muted">Пока ничего не найдено.</p>
+  </section>
+
+  <!-- ===== История тревог ===== -->
+  <section id="tab-history" hidden>
+    <h2>История тревог</h2>
+    <p id="histEmpty" class="muted">Тревог пока не было.</p>
+    <div id="histList"></div>
+    <button id="btnClearHist" class="danger">Очистить историю</button>
+  </section>
+
+  <!-- ===== Настройки ===== -->
+  <section id="tab-settings" hidden>
+    <h2>Настройки</h2>
+    <label>Порог уверенности: <b id="confVal">0.25</b>
+      <input id="conf" type="range" min="0.1" max="0.9" step="0.05" value="0.25"></label>
+    <div class="grid">
+      <label>Окно проверок (M)<input id="win" type="number" min="3" max="10" value="5"></label>
+      <label>Срабатываний (N)<input id="hits" type="number" min="1" max="10" value="3"></label>
+      <label>Пауза в начале, с<input id="warmup" type="number" min="0" max="120" value="10"></label>
+      <label>Пауза между тревогами, с<input id="cooldown" type="number" min="0" max="600" value="60"></label>
+      <label>Проверять раз в, с<input id="interval" type="number" min="0.3" max="10" step="0.1" value="1"></label>
+      <label>«Печать готова» после, с (0 = выкл.)<input id="idle" type="number" min="0" max="3600" value="120"></label>
+    </div>
+    <fieldset>
+      <legend>Классы для тревоги</legend>
+      <label class="check"><input type="checkbox" id="cls0" checked> spaghetti</label>
+      <label class="check"><input type="checkbox" id="cls1"> stringing</label>
+      <label class="check"><input type="checkbox" id="cls2"> warping</label>
+    </fieldset>
+    <fieldset>
+      <legend>Уведомления в Telegram (необязательно)</legend>
+      <label>Токен бота<input id="tgToken" type="password" autocomplete="off"></label>
+      <label>chat_id<input id="tgChat" type="text" inputmode="numeric" autocomplete="off"></label>
+      <p class="muted">Хранится только на этом телефоне.</p>
+    </fieldset>
+    <button id="btnTestAlarm">Проверить сигнал тревоги</button>
+    <p class="muted">Версия 1.0 · Модель YOLOv8 (spaghetti, stringing, warping) работает прямо на телефоне.</p>
+  </section>
+</main>
+
+<nav>
+  <button data-tab="monitor" class="active">Мониторинг</button>
+  <button data-tab="history">История <span id="histBadge" class="badge" hidden>0</span></button>
+  <button data-tab="settings">Настройки</button>
+</nav>
+
+<!-- Экран тревоги -->
+<div id="alarm" hidden>
+  <div class="alarmBox">
+    <div class="alarmIcon">⚠️</div>
+    <div class="alarmTitle">ТРЕВОГА</div>
+    <div id="alarmText"></div>
+    <img id="alarmImg" alt="">
+    <button id="btnAlarmOk" class="primary big">Понятно</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
