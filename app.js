@@ -258,7 +258,7 @@
   }
 
   // ---------- тревога ----------
-  let alarmTimer = null;
+  let alarmTimer = null, alarmAutoOff = null;
   function triggerAlarm(a, isTest) {
     const name = SW.NAMES[a.cls] || "брак";
     let full = "", thumbUrl = "";
@@ -275,6 +275,8 @@
     $("alarm").hidden = false;
     if (alarmTimer) clearInterval(alarmTimer);
     beep(); alarmTimer = setInterval(beep, 700);
+    if (alarmAutoOff) clearTimeout(alarmAutoOff);
+    alarmAutoOff = setTimeout(dismissAlarm, 20000);   // сам закроется через 20 секунд
     try { if (navigator.vibrate) navigator.vibrate([400, 200, 400, 200, 400]); } catch (e) { /* ignore */ }
 
     if (!isTest) {
@@ -285,11 +287,17 @@
         "image/jpeg", 0.8);
     }
   }
-  $("btnAlarmOk").addEventListener("click", () => {
+  function dismissAlarm() {
     $("alarm").hidden = true;
     if (alarmTimer) { clearInterval(alarmTimer); alarmTimer = null; }
+    if (alarmAutoOff) { clearTimeout(alarmAutoOff); alarmAutoOff = null; }
     try { if (navigator.vibrate) navigator.vibrate(0); } catch (e) { /* ignore */ }
-  });
+  }
+  // закрыть можно: кнопкой, крестиком, касанием в любом месте экрана тревоги или клавишей Esc
+  $("alarm").addEventListener("click", dismissAlarm);
+  $("btnAlarmOk").addEventListener("click", (e) => { e.stopPropagation(); dismissAlarm(); });
+  $("btnAlarmX").addEventListener("click", (e) => { e.stopPropagation(); dismissAlarm(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("alarm").hidden) dismissAlarm(); });
   $("btnTestAlarm").addEventListener("click", () => { unlockAudio(); triggerAlarm({ cls: 0, score: 0.9, t: 0 }, true); });
 
   function onDone(t) {

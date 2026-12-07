@@ -93,13 +93,15 @@
 
 <!-- Экран тревоги -->
 <div id="alarm" hidden>
+  <button id="btnAlarmX" aria-label="Закрыть тревогу">✕</button>
   <div class="alarmBox">
     <div class="alarmIcon">⚠️</div>
     <div class="alarmTitle">ТРЕВОГА</div>
     <div id="alarmText"></div>
     <img id="alarmImg" alt="">
-    <button id="btnAlarmOk" class="primary big">Понятно</button>
+    <div class="alarmHint">Нажми в любом месте, чтобы выключить</div>
   </div>
+  <button id="btnAlarmOk" class="big">Выключить тревогу</button>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>

@@ -1,5 +1,5 @@
 /* Service worker: кэш оболочки и модели, чтобы приложение открывалось быстро и без сети. */
-const CACHE = "spaghetti-watch-v1";
+const CACHE = "spaghetti-watch-v2";
 const SHELL = ["./", "index.html", "style.css", "logic.js", "app.js", "manifest.webmanifest",
                "icon-192.png", "icon-512.png"];
 
